@@ -1,0 +1,19 @@
+{
+  "name": "lhc-3d",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive 3D cutaway of CERN's Large Hadron Collider: click to drop a person, walk the halls, or fly it as a drone.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "serve": "vite preview --host 127.0.0.1 --port 5281 --strictPort"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "vite": "^6.4.6"
+  }
+}

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>LHC Cutaway · Large Hadron Collider in 3D</title>
+  <meta name="description" content="Interactive 3D cutaway of CERN's Large Hadron Collider. Click anywhere to drop a person, walk the detector halls, or fly the ring as a drone." />
+  <meta name="theme-color" content="#0b1016" />
+  <meta property="og:title" content="LHC Cutaway · Large Hadron Collider in 3D" />
+  <meta property="og:description" content="Click anywhere to drop a person in a true-scale 3D cutaway of CERN's Large Hadron Collider, then walk the detector halls or fly the ring as a drone." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./preview-overview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1016'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%2366d6ef' stroke-width='2.2'/%3E%3Ccircle cx='25' cy='16' r='2.6' fill='%23f6b35a'/%3E%3Ccircle cx='9' cy='9' r='1.6' fill='%2366d6ef'/%3E%3C/svg%3E" />
+  <script>
+    window.__errors = [];
+    window.addEventListener('error', (e) => window.__errors.push(String(e.message || e.error || e)));
+    window.addEventListener('unhandledrejection', (e) => window.__errors.push('rejection: ' + String(e.reason)));
+  </script>
+</head>
+<body data-mode="overview">
+  <div id="app">
+    <canvas id="scene" aria-label="3D view of the Large Hadron Collider"></canvas>
+    <div id="topShade" aria-hidden="true"></div>
+    <div id="bottomShade" aria-hidden="true"></div>
+    <div id="vignette" aria-hidden="true"></div>
+    <div id="labels"></div>
+
+    <header class="hud brand">
+      <div class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span>CERN · LARGE HADRON COLLIDER</div>
+      <h1>LHC Cutaway</h1>
+      <p class="brand-sub">True-scale ring, tunnel and four main detectors. Click the ground to drop a person.</p>
+      <dl class="brand-stats">
+        <div><dt>Circumference</dt><dd>26,659 <small>m</small></dd></div>
+        <div><dt>Main dipoles</dt><dd>1,232</dd></div>
+        <div><dt>Dipole temp</dt><dd>1.9 <small>K</small></dd></div>
+        <div><dt>Collision energy</dt><dd>13.6 <small>TeV</small></dd></div>
+      </dl>
+    </header>
+
+    <nav class="hud places" aria-label="Jump to">
+      <span class="places-label">Jump to</span>
+      <button type="button" class="place" data-place="atlas"><i style="--c:#f6b35a"></i>ATLAS</button>
+      <button type="button" class="place" data-place="cms"><i style="--c:#ff6b52"></i>CMS</button>
+      <button type="button" class="place" data-place="alice"><i style="--c:#ffc857"></i>ALICE</button>
+      <button type="button" class="place" data-place="lhcb"><i style="--c:#62d4e3"></i>LHCb</button>
+      <button type="button" class="place" data-place="injectors"><i style="--c:#ffb24d"></i>Injectors</button>
+    </nav>
+
+    <div class="hud telemetry" id="telemetry" aria-live="off">
+      <span class="telem-mode" id="telemMode">Overview</span>
+      <span class="telem-main" id="telemMain">LHC ring</span>
+      <span class="telem-read" id="telemRead">26,659 m · 100 m deep</span>
+    </div>
+
+    <div class="hud top-right">
+      <div class="modebar" role="tablist" aria-label="View mode">
+        <button type="button" role="tab" data-mode="overview" class="mode-btn active" aria-selected="true" title="Overview (1)">
+          <span class="m-ico" aria-hidden="true"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.2" fill="none" stroke="currentColor" stroke-width="1.4"/><ellipse cx="10" cy="10" rx="9" ry="3.2" fill="none" stroke="currentColor" stroke-width="1.2" transform="rotate(-24 10 10)"/><circle cx="10" cy="10" r="1.7" fill="currentColor"/></svg></span>
+          <span class="m-label">Overview</span><kbd>1</kbd>
+        </button>
+        <button type="button" role="tab" data-mode="street" class="mode-btn" aria-selected="false" title="Street, on foot (2)">
+          <span class="m-ico" aria-hidden="true"><svg viewBox="0 0 20 20"><circle cx="10" cy="4.3" r="2.2" fill="currentColor"/><path d="M10 7.3v5.1m0 0l-3.1 5.5m3.1-5.5l3.1 5.5M6.3 9.8h7.4" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></span>
+          <span class="m-label">Street</span><kbd>2</kbd>
+        </button>
+        <button type="button" role="tab" data-mode="drone" class="mode-btn" aria-selected="false" title="Drone POV (3)">
+          <span class="m-ico" aria-hidden="true"><svg viewBox="0 0 24 20"><rect x="9" y="8" width="6" height="4" rx="1" fill="currentColor"/><path d="M9 10H4m11 0h5M4 10L1.8 6M4 10l-2.2 4M20 10l2.2-4M20 10l2.2 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/><ellipse cx="1.9" cy="5" rx="2.3" ry="1" fill="none" stroke="currentColor" stroke-width="1.2"/><ellipse cx="22.1" cy="5" rx="2.3" ry="1" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span>
+          <span class="m-label">Drone</span><kbd>3</kbd>
+        </button>
+      </div>
+      <button type="button" class="help-btn" id="helpBtn" title="Controls and model notes (H)" aria-label="Open help">?</button>
+    </div>
+
+    <aside class="hud info" id="info" hidden aria-live="polite">
+      <button type="button" class="info-close" id="infoClose" aria-label="Close panel">×</button>
+      <div class="info-eyebrow" id="infoEyebrow"></div>
+      <h2 id="infoName"></h2>
+      <p id="infoBlurb"></p>
+      <dl class="info-facts" id="infoFacts"></dl>
+      <div class="info-actions" id="infoActions"></div>
+    </aside>
+
+    <section class="hud minimap-card" id="minimapCard" aria-label="Site map. Click to drop a person.">
+      <canvas id="minimap" width="480" height="480"></canvas>
+      <div class="minimap-foot">
+        <span><b>Site map</b> · click to drop</span>
+        <span id="mapReadout">R 4.24 km</span>
+      </div>
+    </section>
+
+    <div class="hud hintbar" id="hintbar"></div>
+
+    <div id="dropCursor" aria-hidden="true">
+      <span class="dc-badge"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.6" r="2.4" fill="currentColor"/><path d="M12 8v6.2m0 0l-3.2 6.2m3.2-6.2l3.2 6.2M6.4 10.6h11.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+      <span class="dc-text">Drop person</span>
+    </div>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <div class="joystick" id="joystick" aria-hidden="true">
+      <div class="joy-base" id="joyBase"><div class="joy-knob" id="joyKnob"></div></div>
+      <div class="joy-vert">
+        <button type="button" id="joyUp" aria-label="Ascend">▲</button>
+        <button type="button" id="joyDown" aria-label="Descend">▼</button>
+      </div>
+    </div>
+
+    <div class="modal" id="help" hidden role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+      <div class="modal-panel">
+        <button type="button" class="modal-close" id="helpClose" aria-label="Close help">×</button>
+        <div class="eyebrow">Field notes</div>
+        <h2 id="helpTitle">Moving around the collider</h2>
+        <div class="help-grid">
+          <div class="help-col">
+            <h3>Overview</h3>
+            <ul>
+              <li><kbd>Drag</kbd><span>Orbit the model</span></li>
+              <li><kbd>Shift</kbd> + <kbd>Drag</kbd><span>Pan across the site</span></li>
+              <li><kbd>Wheel</kbd><span>Zoom in and out</span></li>
+              <li><kbd>Click</kbd><span>Drop a person on any surface</span></li>
+            </ul>
+            <h3>Street, first person</h3>
+            <ul>
+              <li><kbd>Drag</kbd><span>Look around</span></li>
+              <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Walk at 1.72 m eye height</span></li>
+              <li><kbd>Shift</kbd><span>Run</span></li>
+              <li><kbd>Click</kbd><span>Teleport to the clicked surface</span></li>
+            </ul>
+            <h3>Drone, POV</h3>
+            <ul>
+              <li><kbd>Drag</kbd><span>Look in any direction</span></li>
+              <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Fly horizontally</span></li>
+              <li><kbd>E</kbd> / <kbd>Space</kbd><span>Climb</span>, <kbd>Q</kbd> / <kbd>C</kbd><span>Descend</span></li>
+              <li><kbd>Shift</kbd><span>Boost</span>, <kbd>Wheel</kbd><span>Set cruise speed</span></li>
+            </ul>
+          </div>
+          <div class="help-col">
+            <h3>Keys</h3>
+            <ul>
+              <li><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><span>Overview, Street, Drone</span></li>
+              <li><kbd>H</kbd><span>Open or close these notes</span></li>
+              <li><kbd>Esc</kbd><span>Close panels</span></li>
+            </ul>
+            <h3>About this model</h3>
+            <p class="help-p">The 26,659 m ring sits at true scale around a cutaway trench 100 m deep. The tunnel envelope, 1,232 dipoles and 392 quadrupoles run around eight arcs, and the four detectors are built at their published dimensions.</p>
+            <p class="help-p">The LHC ring is cut open so the beamline is visible. Injector rings, terrain, buildings and site props are schematic. A dropped person has a 1.72 m eye height and is marked with an amber ring.</p>
+            <h3>Figures</h3>
+            <p class="help-p">Ring and magnet data: CERN. Detector dimensions: CERN and the experiment collaborations.</p>
+            <div class="help-links" id="helpLinks"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="loading">
+      <div class="loader">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="46" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.2"/>
+          <circle cx="60" cy="60" r="46" fill="none" stroke="#66d6ef" stroke-width="2.4" stroke-dasharray="72 217" stroke-linecap="round">
+            <animateTransform attributeName="transform" type="rotate" from="0 60 60" to="360 60 60" dur="2.4s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="106" cy="60" r="5" fill="#f6b35a"/>
+          <circle cx="60" cy="60" r="2.4" fill="#f6b35a"/>
+        </svg>
+        <div class="loader-title">Assembling the ring</div>
+        <div class="loader-sub" id="loaderSub">26,659 m · 1,232 dipoles · 4 detectors</div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
