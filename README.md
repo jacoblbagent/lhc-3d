@@ -8,6 +8,8 @@ Interactive 3D cutaway of CERN's Large Hadron Collider. The 26,659 m ring, its 1
 
 ![LHC Cutaway overview](public/preview-overview.png)
 
+![ATLAS cavern in first person](public/preview-street.png)
+
 ![Drone view of the ATLAS cavern](public/preview-drone.png)
 
 ## Controls
@@ -96,7 +98,7 @@ src/merge.js         static geometry merging by material
 src/utils.js         maths, noise, textures, ring transforms
 src/style.css        HUD and responsive layout
 assets/fonts/        bundled Instrument Sans and JetBrains Mono
-public/              preview images copied into the build
+public/              preview images copied into the build (overview, street, drone)
 docs/                built site served by GitHub Pages and the local start script
 ```
 
